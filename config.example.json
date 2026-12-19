@@ -1,0 +1,17 @@
+{
+  "devtools": "http://[::1]:8080",
+  "language": "auto",
+  "prices": {
+    "enabled": true,
+    "keyFile": "~/.config/steam-store-extras/itad.key",
+    "country": "DE",
+    "excludeShops": []
+  },
+  "linux": { "enabled": true },
+  "jobs": {
+    "enabled": true,
+    "source": "http://127.0.0.1:8080",
+    "minStars": 3,
+    "aliases": { "Respawn": "Electronic Arts" }
+  }
+}

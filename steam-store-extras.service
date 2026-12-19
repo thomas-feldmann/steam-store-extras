@@ -1,0 +1,12 @@
+[Unit]
+Description=Prices, Linux compatibility and jobs on Steam store pages
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/env node %h/.local/share/steam-store-extras/src/main.mjs
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,9 @@
+{
+  "name": "steam-store-extras",
+  "version": "1.0.0",
+  "description": "Prices, Linux compatibility and matching jobs on the store pages of the Steam client",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node src/main.mjs", "test": "node --test" }
+}
