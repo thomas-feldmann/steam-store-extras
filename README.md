@@ -10,6 +10,32 @@ Shows three extra boxes on the store pages **inside the Steam client**, right ab
 
 You can switch each box on and off. The texts are in English or German, following the language of the store.
 
+## Examples
+
+<table>
+<tr>
+<td width="50%" valign="top"><b>Half-Life</b> (Valve)<br><img src="docs/examples/half-life.png" alt="Half-Life: prices, Linux compatibility and jobs at Valve"></td>
+<td width="50%" valign="top"><b>The Witcher 3</b> (CD PROJEKT RED)<br><img src="docs/examples/the-witcher-3.png" alt="The Witcher 3: prices, Linux compatibility and jobs at CD PROJEKT RED"></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><b>Assassin's Creed Shadows</b> (Ubisoft)<br><img src="docs/examples/assassins-creed-shadows.png" alt="Assassin's Creed Shadows: prices, Linux compatibility and jobs at Ubisoft"></td>
+<td width="50%" valign="top"><b>God of War Ragnarök</b> (PlayStation)<br><img src="docs/examples/god-of-war-ragnarok.png" alt="God of War Ragnarök: prices, Linux compatibility and jobs at PlayStation"></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><b>Battlefield 6</b> (Electronic Arts)<br><img src="docs/examples/battlefield-6.png" alt="Battlefield 6: prices, Linux compatibility and jobs at Electronic Arts"></td>
+<td width="50%" valign="top"><b>ARC Raiders</b> (Embark Studios)<br><img src="docs/examples/arc-raiders.png" alt="ARC Raiders: prices, Linux compatibility and jobs at Embark Studios"></td>
+</tr>
+</table>
+
+<details>
+<summary>The whole store page of Half-Life</summary>
+
+![Store page of Half-Life with the three boxes above the buy button](docs/examples/half-life-page.png)
+
+</details>
+
+The pictures show the real store pages on 19 December 2026, with prices for Germany. The job ads are real too, but the stars are examples for someone who looks for work in Linux, DevOps, IT support or QA. Yours depend on your own CV and rules. The studios have nothing to do with this project.
+
 ## Set it up
 
 You need Linux, Steam and [Node.js](https://nodejs.org) 22 or newer. There is nothing else to install.
