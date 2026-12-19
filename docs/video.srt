@@ -1,0 +1,31 @@
+1
+00:00:00,250 --> 00:00:05,648
+Steam Store Extras adds three boxes to the store pages in the Steam client.
+
+2
+00:00:06,447 --> 00:00:11,788
+The first box shows what a game costs in other shops, and its lowest price ever.
+
+3
+00:00:12,588 --> 00:00:19,508
+The second box tells you how well it runs on Linux, based on player reports from ProtonDB.
+
+4
+00:00:20,309 --> 00:00:28,379
+The third box shows open jobs at the studio that fit you. Half-Life was made by Valve, so these are jobs at Valve.
+
+5
+00:00:29,181 --> 00:00:36,614
+The boxes appear by themselves on every game page. Here are CD Projekt Red and The Witcher 3.
+
+6
+00:00:37,416 --> 00:00:42,039
+Ubisoft has nine matching jobs. The box shows the best five.
+
+7
+00:00:42,842 --> 00:00:47,719
+Battlefield 6 does not run on Linux. Now you know that before you buy.
+
+8
+00:00:48,520 --> 00:00:55,488
+You can switch each box on or off. The program is free and open source, and you can get it on GitHub.

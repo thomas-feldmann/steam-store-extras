@@ -8,9 +8,28 @@ Shows three extra boxes on the store pages **inside the Steam client**, right ab
 
 ![Three boxes on the store page of Baldur's Gate 3: prices, Linux compatibility and jobs at the studio](docs/boxes.png)
 
+**[Watch the video](https://thomas-feldmann.github.io/steam-store-extras/video.mp4)** (1 minute, English, with sound):
+
+[![Steam window with a play button](docs/video.webp)](https://thomas-feldmann.github.io/steam-store-extras/video.mp4)
+
 You can switch each box on and off. The texts are in English or German, following the language of the store.
 
 ## Examples
+
+The whole Steam window:
+
+<table>
+<tr>
+<td width="50%" valign="top"><b>Half-Life</b> (Valve)<br><img src="docs/examples/half-life-window.webp" alt="Steam window with the store page of Half-Life and the three boxes above the buy button"></td>
+<td width="50%" valign="top"><b>Baldur's Gate 3</b> (Larian Studios)<br><img src="docs/examples/baldurs-gate-3-window.webp" alt="Steam window with the store page of Baldur's Gate 3 and the three boxes above the buy button"></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><b>The Witcher 3</b> (CD PROJEKT RED)<br><img src="docs/examples/the-witcher-3-window.webp" alt="Steam window with the store page of The Witcher 3 and the three boxes above the buy button"></td>
+<td width="50%" valign="top"><b>Assassin's Creed Shadows</b> (Ubisoft)<br><img src="docs/examples/assassins-creed-shadows-window.webp" alt="Steam window with the store page of Assassin's Creed Shadows and the three boxes above the buy button"></td>
+</tr>
+</table>
+
+Only the boxes:
 
 <table>
 <tr>
@@ -27,14 +46,7 @@ You can switch each box on and off. The texts are in English or German, followin
 </tr>
 </table>
 
-<details>
-<summary>The whole store page of Half-Life</summary>
-
-![Store page of Half-Life with the three boxes above the buy button](docs/examples/half-life-page.png)
-
-</details>
-
-The pictures show the real store pages on 19 December 2026, with prices for Germany. The job ads are real too, but the stars are examples for someone who looks for work in Linux, DevOps, IT support or QA. Yours depend on your own CV and rules. The studios have nothing to do with this project.
+The pictures show the real store pages on 19 December 2026, with prices for Germany. The job ads are real too, but the stars are examples for someone who looks for work in Linux, DevOps, IT support or QA. Yours depend on your own CV and rules. Account details such as the profile picture are hidden in the pictures and in the video. The studios have nothing to do with this project.
 
 ## Set it up
 
