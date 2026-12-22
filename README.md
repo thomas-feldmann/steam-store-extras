@@ -50,7 +50,7 @@ The pictures show the real store pages on 19 December 2026, with prices for Germ
 
 ## Set it up
 
-You need Linux, Steam and [Node.js](https://nodejs.org) 22 or newer. There is nothing else to install.
+You need Linux or Windows 11, Steam and [Node.js](https://nodejs.org) 22 or newer. There is nothing else to install. These are the steps for Linux, [Windows](#set-it-up-on-windows) follows below.
 
 **1. Let the program reach the store pages.** Create an empty file in the Steam folder, then restart Steam:
 
@@ -84,6 +84,41 @@ cp ~/.local/share/steam-store-extras/steam-store-extras.service ~/.config/system
 systemctl --user enable --now steam-store-extras
 ```
 
+## Set it up on Windows
+
+Run these commands in PowerShell, not as administrator.
+
+**1. Let the program reach the store pages.** Create an empty file in the Steam folder, then restart Steam. What this turns on is explained [above](#set-it-up).
+
+```powershell
+New-Item "C:\Program Files (x86)\Steam\.cef-enable-remote-debugging"
+```
+
+**2. Get Node.js, the program and its configuration.** Download the [source code of the latest release](https://github.com/thomas-feldmann/steam-store-extras/releases/latest) as a ZIP file and unpack it so that the folder `src` is in `%LOCALAPPDATA%\steam-store-extras`. Then:
+
+```powershell
+winget install OpenJS.NodeJS.LTS
+mkdir "$HOME\.config\steam-store-extras"
+copy "$env:LOCALAPPDATA\steam-store-extras\config.example.json" "$HOME\.config\steam-store-extras\config.json"
+```
+
+**3. Add a key for the prices**, as on Linux. Save it as `%USERPROFILE%\.config\steam-store-extras\itad.key`.
+
+**4. Start it.** Try it first, in a new PowerShell window:
+
+```powershell
+node "$env:LOCALAPPDATA\steam-store-extras\src\main.mjs"
+```
+
+To start it in the background whenever you sign in, open PowerShell as administrator:
+
+```powershell
+$action = New-ScheduledTaskAction conhost.exe "--headless `"$((Get-Command node).Source)`" `"$env:LOCALAPPDATA\steam-store-extras\src\main.mjs`""
+$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
+Register-ScheduledTask "Steam Store Extras" -Action $action -Settings $settings -Trigger (New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME)
+Start-ScheduledTask "Steam Store Extras"
+```
+
 ## Jobs at the studio
 
 The job box needs a list of ads that were already rated for you. There are two ways:
@@ -105,7 +140,7 @@ The program compares the developer and publisher on the store page with the comp
 | `prices.country` | Country for the prices, for example `DE` or `US` |
 | `prices.excludeShops` | Shops to leave out everywhere, spelled as on IsThereAnyDeal |
 | `jobs.minStars` | Show only ads with at least this many stars |
-| `devtools` | Address of Steam's debugging interface |
+| `devtools` | Address of Steam's debugging interface. Only needed if it is not on port 8080 |
 
 ## How it works
 
@@ -120,7 +155,7 @@ Every two seconds, the program asks the Steam client which pages are open. On a 
 
 - ProtonDB has no official public interface. The box uses the address behind its own website, which can change.
 - A Steam update can change the store page or the debugging interface. Then a box may be missing until the program is adapted.
-- Tested on Linux. Windows and macOS are untested.
+- Tested on Linux and Windows 11. macOS is untested.
 - This project is not connected to Valve, IsThereAnyDeal or ProtonDB.
 
 I decided what it should do. Claude Code wrote and tested the code.

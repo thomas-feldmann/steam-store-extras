@@ -1,5 +1,4 @@
 {
-  "devtools": "http://[::1]:8080",
   "language": "auto",
   "prices": {
     "enabled": true,

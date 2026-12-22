@@ -3,14 +3,15 @@ import os from 'node:os';
 import path from 'node:path';
 
 const DEFAULTS = {
-  devtools: 'http://[::1]:8080',
+  // Steam listens on another local address on Windows
+  devtools: process.platform === 'win32' ? 'http://127.0.0.1:8080' : 'http://[::1]:8080',
   language: 'auto',
   prices: { enabled: true, keyFile: '~/.config/steam-store-extras/itad.key', country: 'DE', excludeShops: [] },
   linux: { enabled: true },
   jobs: { enabled: false, source: '', minStars: 3, aliases: {} },
 };
 
-export const expand = (file) => file.replace(/^~(?=\/|$)/, os.homedir());
+export const expand = (file) => file.replace(/^~(?=[\\/]|$)/, () => os.homedir());
 
 export function load(file = path.join(process.env.XDG_CONFIG_HOME || '~/.config', 'steam-store-extras/config.json')) {
   let own = {};

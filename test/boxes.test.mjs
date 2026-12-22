@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { remember } from '../src/cache.mjs';
-import { load } from '../src/config.mjs';
+import { expand, load } from '../src/config.mjs';
 import * as jobs from '../src/jobs.mjs';
 import * as linux from '../src/linux.mjs';
 import * as prices from '../src/prices.mjs';
@@ -72,4 +72,10 @@ test('configuration', () => {
   assert.deepEqual([load(file).prices.country, load(file).prices.enabled], ['US', true]);
   fs.writeFileSync(file, '{"price": {}}');
   assert.throws(() => load(file), /unknown setting price/);
+});
+
+test('the home folder in paths, on Windows too', () => {
+  assert.equal(expand('~/a.json'), `${os.homedir()}/a.json`);
+  assert.equal(expand('~\\.config\\a.json'), `${os.homedir()}\\.config\\a.json`);
+  assert.equal(expand('~other/a.json'), '~other/a.json');
 });
